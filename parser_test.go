@@ -366,6 +366,34 @@ func Test_InvalidData(t *testing.T) {
 	}
 }
 
+func Test_InvalidNonFinite(t *testing.T) {
+	data := []string{
+		"rgb(NaN, 0, 0)",
+		"rgb(Infinity, 0, 0)",
+		"rgb(-Infinity, 0, 0)",
+		"rgb(Inf, 0, 0)",
+		"rgb(+Inf, 0, 0)",
+		"rgb(NaN%, 0%, 0%)",
+		"rgb(Infinity%, 0%, 0%)",
+		"rgb(0 0 0 / NaN)",
+		"rgb(0 0 0 / Infinity)",
+		"hsl(NaN, 50%, 50%)",
+		"hsl(NaNdeg, 50%, 50%)",
+		"hsl(Infinity, 50%, 50%)",
+		"hwb(NaN 0% 0%)",
+		"lab(NaN% 0 0)",
+		"oklab(NaN 0 0)",
+		"color(srgb NaN 0 0)",
+	}
+	for _, s := range data {
+		c, err := Parse(s)
+		if err == nil {
+			t.Errorf("Parse(%q) succeeded with %+v; want error", s, c)
+		}
+		testColor(t, c, Color{A: 1})
+	}
+}
+
 func Test_Utils(t *testing.T) {
 	// parseAngle
 
