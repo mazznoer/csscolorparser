@@ -22,7 +22,10 @@ func clamp(t float64) float64 {
 
 func parseFloat(s string) (float64, bool) {
 	f, err := strconv.ParseFloat(strings.TrimSpace(s), 64)
-	return f, err == nil
+	if err != nil || !isFinite(f) {
+		return 0, false
+	}
+	return f, true
 }
 
 // Returns (result, ok?, percentage?)
