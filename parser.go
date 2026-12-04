@@ -141,7 +141,7 @@ func parseAll(s string, depth int) (Color, error) {
 			if !pctB {
 				b = b / 255
 			}
-			return Color{r, g, b, a}, nil
+			return Color{r, g, b, clamp(a)}, nil
 		}
 
 	} else if err == ErrInvalidHsl {
@@ -164,7 +164,7 @@ func parseAll(s string, depth int) (Color, error) {
 			if !pctL {
 				l = l / 100
 			}
-			return FromHsl(h, clamp(s), clamp(l), a), nil
+			return FromHsl(h, clamp(s), clamp(l), clamp(a)), nil
 		}
 
 	} else if err == ErrInvalidHwb {
@@ -187,7 +187,7 @@ func parseAll(s string, depth int) (Color, error) {
 			if !pctB {
 				b = b / 100
 			}
-			return FromHwb(h, w, b, a), nil
+			return FromHwb(h, w, b, clamp(a)), nil
 		}
 
 	} else if err == ErrInvalidLab {
@@ -213,7 +213,7 @@ func parseAll(s string, depth int) (Color, error) {
 			if pctB {
 				b = remap(b, -1, 1, -125, 125)
 			}
-			return FromLab(math.Max(l, 0), a, b, ap), nil
+			return FromLab(math.Max(l, 0), a, b, clamp(ap)), nil
 		}
 
 	} else if err == ErrInvalidLch {
@@ -236,7 +236,7 @@ func parseAll(s string, depth int) (Color, error) {
 			if pctC {
 				c *= 150
 			}
-			return FromLch(math.Max(l, 0), math.Max(c, 0), h*(math.Pi/180), a), nil
+			return FromLch(math.Max(l, 0), math.Max(c, 0), h*(math.Pi/180), clamp(a)), nil
 		}
 
 	} else if err == ErrInvalidOklab {
@@ -259,7 +259,7 @@ func parseAll(s string, depth int) (Color, error) {
 			if pctB {
 				b = remap(b, -1, 1, -0.4, 0.4)
 			}
-			return FromOklab(math.Max(l, 0), a, b, ap), nil
+			return FromOklab(math.Max(l, 0), a, b, clamp(ap)), nil
 		}
 
 	} else if err == ErrInvalidOklch {
@@ -279,7 +279,7 @@ func parseAll(s string, depth int) (Color, error) {
 			if pctC {
 				c *= 0.4
 			}
-			return FromOklch(math.Max(l, 0), math.Max(c, 0), h*(math.Pi/180), a), nil
+			return FromOklch(math.Max(l, 0), math.Max(c, 0), h*(math.Pi/180), clamp(a)), nil
 		}
 
 	} else if err == ErrInvalidColor {
@@ -296,7 +296,7 @@ func parseAll(s string, depth int) (Color, error) {
 			a, okA, _ := parseComponent(alpha, variables)
 
 			if okR && okG && okB && okA {
-				return Color{r, g, b, a}, nil
+				return Color{r, g, b, clamp(a)}, nil
 			}
 
 		} else if color_func == "srgb-linear" {
@@ -313,7 +313,7 @@ func parseAll(s string, depth int) (Color, error) {
 			a, okA, _ := parseComponent(alpha, variables)
 
 			if okR && okG && okB && okA {
-				return FromLinearRGB(r, g, b, a), nil
+				return FromLinearRGB(r, g, b, clamp(a)), nil
 			}
 
 		} else if color_func == "xyz-d50" {
@@ -330,7 +330,7 @@ func parseAll(s string, depth int) (Color, error) {
 			a, okA, _ := parseComponent(alpha, variables)
 
 			if okX && okY && okZ && okA {
-				return FromXyzD50(x, y, z, a), nil
+				return FromXyzD50(x, y, z, clamp(a)), nil
 			}
 
 		} else if color_func == "xyz-d65" || color_func == "xyz" {
@@ -347,7 +347,7 @@ func parseAll(s string, depth int) (Color, error) {
 			a, okA, _ := parseComponent(alpha, variables)
 
 			if okX && okY && okZ && okA {
-				return FromXyzD65(x, y, z, a), nil
+				return FromXyzD65(x, y, z, clamp(a)), nil
 			}
 		}
 	}
