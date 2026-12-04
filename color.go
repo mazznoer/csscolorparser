@@ -130,11 +130,13 @@ func FromHwb(h, w, b, a float64) Color {
 	return Color{r, g, b, clamp(a)}
 }
 
-func fromLinear(x float64) float64 {
-	if x >= 0.0031308 {
-		return 1.055*math.Pow(x, 1.0/2.4) - 0.055
+// linear light -> sRGB gamma-encoded (sign-preserving)
+func linearToSrgb(v float64) float64 {
+	a := math.Abs(v)
+	if a > 0.0031308 {
+		return math.Copysign(1, v) * (1.055*math.Pow(a, 1.0/2.4) - 0.055)
 	}
-	return 12.92 * x
+	return 12.92 * v
 }
 
 // FromLinearRGB creates a Color from linear-light RGB colors.
@@ -146,7 +148,7 @@ func fromLinear(x float64) float64 {
 //   - b: Blue value [0..1]
 //   - a: Alpha value [0..1]
 func FromLinearRGB(r, g, b, a float64) Color {
-	return Color{fromLinear(r), fromLinear(g), fromLinear(b), clamp(a)}
+	return Color{linearToSrgb(r), linearToSrgb(g), linearToSrgb(b), clamp(a)}
 }
 
 // FromOklab creates a Color from Oklab colors.
@@ -215,17 +217,20 @@ func (c Color) Hwb() [4]float64 {
 	return [4]float64{h, w, b, c.A}
 }
 
-func (c Color) LinearRgb() [4]float64 {
-	toLinear := func(x float64) float64 {
-		if x >= 0.04045 {
-			return math.Pow((x+0.055)/1.055, 2.4)
-		}
-		return x / 12.92
+// sRGB gamma-encoded -> linear light (sign-preserving)
+func srgbToLinear(v float64) float64 {
+	a := math.Abs(v)
+	if a <= 0.04045 {
+		return v / 12.92
 	}
+	return math.Copysign(1, v) * math.Pow((a+0.055)/1.055, 2.4)
+}
+
+func (c Color) LinearRgb() [4]float64 {
 	return [4]float64{
-		toLinear(c.R),
-		toLinear(c.G),
-		toLinear(c.B),
+		srgbToLinear(c.R),
+		srgbToLinear(c.G),
+		srgbToLinear(c.B),
 		c.A,
 	}
 }
