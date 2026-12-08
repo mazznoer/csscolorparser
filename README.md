@@ -2,7 +2,6 @@
 
 [![PkgGoDev](https://pkg.go.dev/badge/github.com/mazznoer/csscolorparser)](https://pkg.go.dev/github.com/mazznoer/csscolorparser)
 ![Build Status](https://github.com/mazznoer/csscolorparser/actions/workflows/go.yml/badge.svg)
-[![go report](https://goreportcard.com/badge/github.com/mazznoer/csscolorparser)](https://goreportcard.com/report/github.com/mazznoer/csscolorparser)
 
 [Go](https://www.golang.org/) library for parsing CSS color string as defined in the W3C's [CSS Color Module Level 4](https://www.w3.org/TR/css-color-4/).
 It supports parsing for absolute and relative color formats.
@@ -64,8 +63,7 @@ for c, err := range csscolorparser.ParseColors("red, #00ff00, rgb(0, 0, 255)") {
 
 ## Try It Online
 
-* [Playground 1](https://play.golang.org/p/8KMIc1TLQB0)
-* [Playground 2](https://play.golang.org/p/7kb62KSARwa)
+* [Playground](https://play.golang.org/p/8KMIc1TLQB0)
 
 ## Similar Projects
 
