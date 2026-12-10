@@ -213,7 +213,7 @@ func parseAll(s string, depth int) (Color, error) {
 			if pctB {
 				b = remap(b, -1, 1, -125, 125)
 			}
-			return FromLab(math.Max(l, 0), a, b, clamp(ap)), nil
+			return FromLab(math.Min(math.Max(l, 0), 100), a, b, clamp(ap)), nil
 		}
 
 	} else if err == ErrInvalidLch {
@@ -236,7 +236,7 @@ func parseAll(s string, depth int) (Color, error) {
 			if pctC {
 				c *= 150
 			}
-			return FromLch(math.Max(l, 0), math.Max(c, 0), h*(math.Pi/180), clamp(a)), nil
+			return FromLch(math.Min(math.Max(l, 0), 100), math.Max(c, 0), h*(math.Pi/180), clamp(a)), nil
 		}
 
 	} else if err == ErrInvalidOklab {
@@ -259,7 +259,7 @@ func parseAll(s string, depth int) (Color, error) {
 			if pctB {
 				b = remap(b, -1, 1, -0.4, 0.4)
 			}
-			return FromOklab(math.Max(l, 0), a, b, clamp(ap)), nil
+			return FromOklab(clamp(l), a, b, clamp(ap)), nil
 		}
 
 	} else if err == ErrInvalidOklch {
@@ -279,7 +279,7 @@ func parseAll(s string, depth int) (Color, error) {
 			if pctC {
 				c *= 0.4
 			}
-			return FromOklch(math.Max(l, 0), math.Max(c, 0), h*(math.Pi/180), clamp(a)), nil
+			return FromOklch(clamp(l), math.Max(c, 0), h*(math.Pi/180), clamp(a)), nil
 		}
 
 	} else if err == ErrInvalidColor {
@@ -540,7 +540,7 @@ func parseAbs(s string) (Color, error) {
 			if fmtB {
 				b = remap(b, -1.0, 1.0, -0.4, 0.4)
 			}
-			return FromOklab(math.Max(l, 0), a, b, alpha), nil
+			return FromOklab(clamp(l), a, b, alpha), nil
 		}
 
 	} else if err == ErrInvalidOklch {
@@ -552,7 +552,7 @@ func parseAbs(s string) (Color, error) {
 			if fmtC {
 				c = c * 0.4
 			}
-			return FromOklch(math.Max(l, 0), math.Max(c, 0), h*math.Pi/180, alpha), nil
+			return FromOklch(clamp(l), math.Max(c, 0), h*math.Pi/180, alpha), nil
 		}
 
 	} else if err == ErrInvalidLab {
@@ -570,7 +570,7 @@ func parseAbs(s string) (Color, error) {
 			if fmtB {
 				b = remap(b, -1, 1, -125, 125)
 			}
-			return FromLab(math.Max(l, 0), a, b, alpha), nil
+			return FromLab(math.Min(math.Max(l, 0), 100), a, b, alpha), nil
 		}
 
 	} else if err == ErrInvalidLch {
@@ -585,7 +585,7 @@ func parseAbs(s string) (Color, error) {
 			if fmtC {
 				c = c * 150
 			}
-			return FromLch(math.Max(l, 0), math.Max(c, 0), h*math.Pi/180, alpha), nil
+			return FromLch(math.Min(math.Max(l, 0), 100), math.Max(c, 0), h*math.Pi/180, alpha), nil
 		}
 
 	} else if err == ErrInvalidColor {
