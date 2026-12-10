@@ -358,6 +358,12 @@ func Test_InvalidData(t *testing.T) {
 		"oklab(0,0,x,0)",
 		"oklch(0,0,0,0,0)",
 		"oklch(0,0,0,x)",
+		// Keywords are ASCII case-insensitive. U+212A KELVIN SIGN and
+		// U+0130 LATIN CAPITAL LETTER I WITH DOT ABOVE are not "k" and "i".
+		"blacK",
+		"whİte",
+		"oKlch(0.5 0.1 30)",
+		"color(srgb-lİnear 1 0 0)",
 	}
 	for _, s := range data {
 		c, err := Parse(s)

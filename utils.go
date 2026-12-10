@@ -20,6 +20,18 @@ func clamp(t float64) float64 {
 	return t
 }
 
+// toLowerASCII is like strings.ToLower, but it only changes ASCII letters.
+// CSS keywords are ASCII case-insensitive, so a non-ASCII letter such as
+// U+212A KELVIN SIGN must not become "k".
+func toLowerASCII(s string) string {
+	return strings.Map(func(r rune) rune {
+		if 'A' <= r && r <= 'Z' {
+			return r + ('a' - 'A')
+		}
+		return r
+	}, s)
+}
+
 func parseFloat(s string) (float64, bool) {
 	f, err := strconv.ParseFloat(strings.TrimSpace(s), 64)
 	if err != nil || !isFinite(f) {
