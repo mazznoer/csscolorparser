@@ -394,6 +394,37 @@ func Test_InvalidNonFinite(t *testing.T) {
 	}
 }
 
+func Test_LightnessClamp(t *testing.T) {
+	// Lightness is clamped to 0..100% (0..1 for oklab and oklch) at
+	// parsed-value time, so each color must parse the same as the clamped one.
+	data := [][2]string{
+		{"lab(150 20 -30)", "lab(100 20 -30)"},
+		{"lab(120% 20 -30)", "lab(100 20 -30)"},
+		{"lab(400 0 10/50%)", "lab(100 0 10 / 0.5)"},
+		{"lab(-10 20 -30)", "lab(0 20 -30)"},
+		{"lch(150 30 90)", "lch(100 30 90)"},
+		{"lch(-10 30 90)", "lch(0 30 90)"},
+		{"oklab(1.5 0.1 -0.1)", "oklab(1 0.1 -0.1)"},
+		{"oklab(120% 0.1 -0.1)", "oklab(1 0.1 -0.1)"},
+		{"oklch(1.2 0.1 30)", "oklch(1 0.1 30)"},
+		{"oklch(120% 0.1 30)", "oklch(1 0.1 30)"},
+		{"oklch(-0.5 0.1 30)", "oklch(0 0.1 30)"},
+		{"lab(from #bad455 calc(l + 100) a b)", "lab(from #bad455 100 a b)"},
+		{"lch(from #bad455 calc(l + 100) c h)", "lch(from #bad455 100 c h)"},
+		{"oklab(from #bad455 calc(l + 1) a b)", "oklab(from #bad455 1 a b)"},
+		{"oklch(from #bad455 calc(l + 1) c h)", "oklch(from #bad455 1 c h)"},
+	}
+	for _, d := range data {
+		c, err := Parse(d[0])
+		test(t, err, nil)
+		want, err := Parse(d[1])
+		test(t, err, nil)
+		if c != want {
+			t.Errorf("Parse(%q) = %v; want %v, same as %q", d[0], c, want, d[1])
+		}
+	}
+}
+
 func Test_Utils(t *testing.T) {
 	// parseAngle
 
