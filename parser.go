@@ -28,7 +28,7 @@ const maxRecDepth = 32
 
 // Parse parses CSS color string and returns, if successful, a Color.
 func Parse(s string) (Color, error) {
-	s = strings.TrimSpace(strings.ToLower(s))
+	s = strings.TrimSpace(toLowerASCII(s))
 	return parseAll(s, 0)
 }
 
