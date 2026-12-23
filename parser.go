@@ -400,7 +400,7 @@ func parseAbs(s string) (Color, error) {
 		err = ErrInvalidHsl
 	} else if fname == "hwb" || fname == "hwba" {
 		err = ErrInvalidHwb
-	} else if fname == "hsv" {
+	} else if fname == "hsv" || fname == "hsva" {
 		err = ErrInvalidHsv
 	} else if fname == "lab" {
 		err = ErrInvalidLab
