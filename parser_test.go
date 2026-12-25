@@ -294,6 +294,7 @@ func Test_EqualColorsLime(t *testing.T) {
 		"hwb(120 0% 0%)",
 		"hwb(480deg 0% 0% / 100%)",
 		"hsv(120 100% 100%)",
+		"hsva(120 100% 100%)",
 		"oklab(0.86644, -0.23389, 0.1795)",
 		"oklch(0.86644, 0.29483, 142.49535)",
 	}
@@ -315,6 +316,8 @@ func Test_EqualColorsLimeAlpha(t *testing.T) {
 		"hsla(120,100%,50%,0.5)",
 		"hwb(120 0% 0% / 50%)",
 		"hsv(120 100% 100% / 50%)",
+		"hsva(120,100%,100%,0.5)",
+		"hsva(120 100% 100% / 50%)",
 		// Whitespace after the alpha component.
 		"rgb(0% 100% 0% / 0.5 )",
 		"rgba(0%,100%,0%,50%\t)",
