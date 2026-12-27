@@ -434,6 +434,27 @@ func Test_LightnessClamp(t *testing.T) {
 	}
 }
 
+func Test_ColorFunctionOutOfRange(t *testing.T) {
+	// CSS Color 4 preserves out-of-range color() components for gamut mapping.
+	// WPT color-computed-color-function.html covers negative and above-1 channels.
+	data := []struct {
+		s    string
+		want Color
+	}{
+		{"color(srgb -0.25 0.5 0.75)", Color{-0.25, 0.5, 0.75, 1}},
+		{"color(srgb 0.25 1.5 0.75)", Color{0.25, 1.5, 0.75, 1}},
+		{"color(srgb-linear -0.25 0.5 0.75)", FromLinearRGB(-0.25, 0.5, 0.75, 1)},
+		{"color(srgb-linear 0.25 1.5 0.75)", FromLinearRGB(0.25, 1.5, 0.75, 1)},
+	}
+	for _, d := range data {
+		c, err := Parse(d.s)
+		test(t, err, nil)
+		if c != d.want {
+			t.Errorf("Parse(%q) = %v; want %v", d.s, c, d.want)
+		}
+	}
+}
+
 func Test_Utils(t *testing.T) {
 	// parseAngle
 
