@@ -472,3 +472,12 @@ func Test_Utils(t *testing.T) {
 		test(t, normalizeAngle(d[0]), d[1])
 	}
 }
+
+func Test_RelativeOklchHue(t *testing.T) {
+	// Halving 300 degrees gives 150, not half of the equivalent -60.
+	c, err := Parse("oklch(from oklch(60% 0.1 300) l c calc(h / 2))")
+	test(t, err, nil)
+	want, err := Parse("oklch(60% 0.1 150)")
+	test(t, err, nil)
+	testColor(t, c, want)
+}

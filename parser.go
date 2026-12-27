@@ -267,7 +267,7 @@ func parseAll(s string, depth int) (Color, error) {
 		variables := [4]variable{
 			{"l", lch[0]},
 			{"c", lch[1]},
-			{"h", lch[2] * (180 / math.Pi)},
+			{"h", normalizeAngle(lch[2] * (180 / math.Pi))},
 			{"alpha", col.A},
 		}
 		l, okL, _ := parseComponent(v0, variables)
