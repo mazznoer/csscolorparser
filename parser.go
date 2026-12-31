@@ -595,12 +595,7 @@ func parseAbs(s string) (Color, error) {
 			b, okB, _ := parsePercentOrFloat(v2)
 
 			if okR && okG && okB {
-				return Color{
-					clamp(r),
-					clamp(g),
-					clamp(b),
-					alpha,
-				}, nil
+				return Color{r, g, b, alpha}, nil
 			}
 
 		} else if color_func == "srgb-linear" {
@@ -609,7 +604,7 @@ func parseAbs(s string) (Color, error) {
 			b, okB, _ := parsePercentOrFloat(v2)
 
 			if okR && okG && okB {
-				return FromLinearRGB(clamp(r), clamp(g), clamp(b), alpha), nil
+				return FromLinearRGB(r, g, b, alpha), nil
 			}
 
 		} else if color_func == "xyz-d50" {
