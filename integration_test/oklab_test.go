@@ -97,8 +97,12 @@ func TestOklabRelative(t *testing.T) {
 		// keywords
 		{"#bad455", "oklab(from #bad455 l a b)"},
 		{"#bad455", "oklab(from #bad455 l a b / alpha)"},
+		{"#ffff00", "oklab(from yellow l a b)"},
+		{"#00ff00", "oklab(from lime l a b)"},
+		{"#ffd700", "oklab(from gold l a b / alpha)"},
 
 		// calc(...)
+		{"#00de09", "oklab(from #00de09 calc(l) calc(a) calc(b))"},
 	}
 
 	for _, pair := range testData {

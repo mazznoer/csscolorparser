@@ -103,9 +103,13 @@ func TestOklchRelative(t *testing.T) {
 		// keywords
 		{"#bad455", "oklch(from #bad455 l c h)"},
 		{"#bad455", "oklch(from #bad455 l c h / alpha)"},
+		{"#ffff00", "oklch(from yellow l c h)"},
+		{"#00ff00", "oklch(from lime l c h)"},
+		{"#7fff00", "oklch(from chartreuse l c h / alpha)"},
 
 		// calc(...)
 		{"#bad455", "oklch(from #bad455 calc(l) calc(c) calc(h))"},
+		{"#00de09", "oklch(from #00de09 calc(l) calc(c) calc(h + 360))"},
 		{"#7aa800", "oklch(from #bad455 calc(0.5 + 0.17) calc(1 * 0.2) calc(10 * 12.5))"},
 		{"#ff7e00", "oklch(from #bad455 calc(l - 0.1) calc(c + 0.05) calc(h / 2))"},
 	}

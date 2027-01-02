@@ -2,6 +2,7 @@ package csscolorparser
 
 import (
 	"image/color"
+	"math"
 	"testing"
 )
 
@@ -501,4 +502,49 @@ func Test_RelativeOklchHue(t *testing.T) {
 	want, err := Parse("oklch(60% 0.1 150)")
 	test(t, err, nil)
 	testColor(t, c, want)
+}
+
+func Test_OklabRoundTrip(t *testing.T) {
+	// Expected values are from colorjs.io and culori. They agree to 9 digits.
+	data := []struct {
+		c    Color
+		want [3]float64
+	}{
+		{Color{0, 0, 0, 1}, [3]float64{0, 0, 0}},
+		{Color{1, 1, 1, 1}, [3]float64{1, 0, 0}},
+		{Color{128.0 / 255, 128.0 / 255, 128.0 / 255, 1}, [3]float64{0.599870806, 0, 0}},
+		{Color{1, 0, 0, 1}, [3]float64{0.627955364, 0.224863068, 0.125846277}},
+		{Color{0, 1, 0, 1}, [3]float64{0.866439618, -0.233887581, 0.179498445}},
+		{Color{0, 0, 1, 1}, [3]float64{0.452013718, -0.032456975, -0.311528166}},
+		{Color{1, 1, 0, 1}, [3]float64{0.967982727, -0.071369083, 0.198569718}},
+	}
+	for _, d := range data {
+		lab := d.c.Oklab()
+		for i, want := range d.want {
+			if math.Abs(lab[i]-want) > 1e-6 {
+				t.Errorf("%v.Oklab() = %v; want %v", d.c, lab[:3], d.want)
+				break
+			}
+		}
+	}
+
+	// White and gray have no chroma.
+	for _, v := range []float64{1, 0.5} {
+		if c := (Color{v, v, v, 1}).Oklch()[1]; c > 1e-6 {
+			t.Errorf("gray %v has Oklch chroma %v; want 0", v, c)
+		}
+	}
+
+	// A trip through Oklab or Oklch gives the same color back.
+	for r := 0; r < 256; r += 15 {
+		for g := 0; g < 256; g += 15 {
+			for b := 0; b < 256; b += 15 {
+				c := Color{float64(r) / 255, float64(g) / 255, float64(b) / 255, 1}
+				lab := c.Oklab()
+				testColor(t, FromOklab(lab[0], lab[1], lab[2], lab[3]), c)
+				lch := c.Oklch()
+				testColor(t, FromOklch(lch[0], lch[1], lch[2], lch[3]), c)
+			}
+		}
+	}
 }
