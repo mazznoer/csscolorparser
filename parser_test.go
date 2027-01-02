@@ -164,6 +164,11 @@ func Test_ParseColor(t *testing.T) {
 		{"hwb(0, 0%, 0%)", FromHwb(0, 0, 0, 1)},
 		{"hwb(320, 10%, 30%)", FromHwb(320, 0.1, 0.3, 1)},
 		{"hsv(120, 30%, 50%)", FromHsv(120, 0.3, 0.5, 1)},
+		// Numbers without a percent sign are on the 0..100 scale.
+		{"hsv(120, 30, 50)", FromHsv(120, 0.3, 0.5, 1)},
+		{"hsv(120 30 50%)", FromHsv(120, 0.3, 0.5, 1)},
+		{"hsv(120 30% 50)", FromHsv(120, 0.3, 0.5, 1)},
+		{"hsva(120 30 50 / 0.4)", FromHsv(120, 0.3, 0.5, 0.4)},
 		{"hsl(120, 30%, 50%)", FromHsl(120, 0.3, 0.5, 1)},
 	}
 	for _, dt := range data1 {
