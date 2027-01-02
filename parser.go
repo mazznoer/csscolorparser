@@ -521,10 +521,16 @@ func parseAbs(s string) (Color, error) {
 
 	} else if err == ErrInvalidHsv {
 		h, okH := parseAngle(v0)
-		s, okS, _ := parsePercentOrFloat(v1)
-		v, okV, _ := parsePercentOrFloat(v2)
+		s, okS, pctS := parsePercentOrFloat(v1)
+		v, okV, pctV := parsePercentOrFloat(v2)
 
 		if okH && okS && okV {
+			if !pctS {
+				s = s / 100
+			}
+			if !pctV {
+				v = v / 100
+			}
 			return FromHsv(h, s, v, alpha), nil
 		}
 
